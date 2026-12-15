@@ -39,51 +39,6 @@ Prefer filling the vault by hand? Follow `vault/Start here.md`. Every note has `
 4. **You click Send.** From then on the **daily follow-up run** works out what's due across email, calls and LinkedIn, and **drafts every follow-up in its Gmail thread**: follow-up 1, follow-up 2, the break-up. Calls and LinkedIn messages come in the morning report.
 5. **After a reply or a meeting**, it pulls your Granola notes into the account's folder, adds new buyer questions to your Product QA, drafts the recap email and helps you develop the champion until there's a meeting on the calendar.
 
-## Why it works
-- **One argument, one question, written for one person.** Every email starts from something the reader *did*, names a problem in their own work, says what they'd get, and asks one question they can answer from memory. No templates, no mail-merge, no meeting ask in a cold email.
-- **The skills hold the procedure; the vault holds the knowledge.** Change a rule in a note and the next run follows it. Nothing about your company is written into a skill.
-- **Nothing is sent without you.** Every email is a draft. Credits and CRM writes follow the permissions you set.
-- **Focus.** Only active ICP cards are researched; a segment is judged after 30–40 accounts, not after five.
-- **Every fact is sourced**, every lead list and signal is dated, nothing is overwritten. The vault becomes your sales memory.
-
----
-
-## What's in the repo
-
-```
-quiet-engine/
-├── README.md
-├── INSTALL.md               the installer: a prompt for Claude Code
-├── CLAUDE.md                tells Claude Code how to install and edit this repo
-├── assets/                  the graphic (PNG + its HTML source)
-├── skills/                  one folder per skill, each with a SKILL.md
-│   ├── gtm-setup/             interviews you and fills the vault
-│   ├── gtm-signal-watch/      step 0  · weekly signals
-│   ├── gtm-lead-research/     step 1  · target companies
-│   ├── champion-mapping/      step 2  · stakeholder map + entry points
-│   ├── gtm-pitch/             step 3  · report, email, Gmail draft, touches
-│   ├── gtm-followup/          step 5  · daily follow-ups as Gmail drafts
-│   ├── gtm-meeting-debrief/   step 8  · Granola → account folder, recap draft
-│   └── champion-building/     step 8  · champion tests, call prep, MAP
-├── scheduled-tasks/         ready-to-paste prompts for every recurring run
-└── vault/                   the empty Obsidian vault (copy this)
-    ├── Start here.md
-    ├── GTM Settings.md        ← fill first: you, mailbox, regions, CRM IDs, permissions
-    ├── Pipeline.md            steps, folders, HubSpot stages
-    ├── Product/               everything about what you sell
-    │   ├── Product overview.md
-    │   ├── Core Messaging.md
-    │   ├── Arguments.md
-    │   ├── Product QA.md
-    │   ├── Useful Links.md
-    │   ├── Competitors.md
-    ├── ICP/
-    │   ├── ICP.md             the hub: current focus, filters, score, signals, question bank
-    │   └── Cards/             ICP card 1 (active) · 2 · 3 (paused)
-    ├── Best Practices/        Outreach Rules · Sequence · Deal health · Outreach learnings
-    ├── SIGNALS/  LEADS/  Champion Research/  Pitches/  Accounts/
-```
-
 ---
 
 ## What you need
