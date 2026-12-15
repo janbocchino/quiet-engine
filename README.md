@@ -10,6 +10,27 @@ It was built over a few months of real B2B outbound to senior buyers (hundreds o
 
 ---
 
+## Install
+
+Open **Claude Code** in this folder and say:
+
+```
+Install Quiet Engine (follow INSTALL.md)
+```
+
+Claude Code then, with you:
+1. asks where the vault should live (best: a Google Drive folder synced to your computer) and copies `vault/` there;
+2. installs the skills into `~/.claude/skills/` and packages them as ZIPs to upload to the Claude app, where connectors and scheduled tasks run;
+3. tells you which connectors to connect (Gmail, HubSpot, Google Drive, Apollo, Granola);
+4. hands over to **`gtm-setup`**, which reads your website, decks and past meetings, interviews you in a few short rounds, fills `GTM Settings`, the `Product/` notes, the ICP hub and the first ICP cards, creates the HubSpot pipeline on your yes and leaves a `Setup checklist.md` of what's still empty;
+5. lists the scheduled tasks to create, with times in your time zone.
+
+Prefer filling the vault by hand? Follow `vault/Start here.md`. Every note has `<…>` placeholders and *italic hints*. The notes that matter most for good emails: **`Product/Product overview.md`**, **`Product/Arguments.md`**, **`Product/Useful Links.md`**, **`ICP/ICP.md`** (especially the question bank), one **ICP card**, and **`Best Practices/Outreach Rules.md`**.
+
+**First run:** `gtm-lead-research` for card 1 (ask for 3 companies) → `champion-mapping` → `gtm-pitch` on one person → open Gmail Drafts → send.
+
+---
+
 ## What it does
 
 1. **Finds companies** in the segments you choose (ICP cards): from public registers, trade press and your known accounts' websites (weekly **signal watch**), and on demand (**lead research**), which also reads the published client lists of whoever already sells the job you do: their clients already have a budget for it. Never one that's already in your CRM.
@@ -90,27 +111,6 @@ quiet-engine/
 4. Optional: set `CRM write mode: stages` in `GTM Settings.md` and the follow-up run moves each deal to the next stage once Gmail shows the email went out.
 
 Turn drafts off (`Create Gmail drafts: off`) and everything is written as text in the chat and the vault instead.
-
----
-
-## Install (about an hour, most of it filling in your product)
-
-Open **Claude Code** in this folder and say:
-
-```
-Install Quiet Engine (follow INSTALL.md)
-```
-
-Claude Code then, with you:
-1. asks where the vault should live (best: a Google Drive folder synced to your computer) and copies `vault/` there;
-2. installs the skills into `~/.claude/skills/` and packages them as ZIPs to upload to the Claude app, where connectors and scheduled tasks run;
-3. tells you which connectors to connect (Gmail, HubSpot, Google Drive, Apollo, Granola);
-4. hands over to **`gtm-setup`**, which reads your website, decks and past meetings, interviews you in a few short rounds, fills `GTM Settings`, the `Product/` notes, the ICP hub and the first ICP cards, creates the HubSpot pipeline on your yes and leaves a `Setup checklist.md` of what's still empty;
-5. lists the scheduled tasks to create, with times in your time zone.
-
-Prefer filling the vault by hand? Follow `vault/Start here.md`. Every note has `<…>` placeholders and *italic hints*. The notes that matter most for good emails: **`Product/Product overview.md`**, **`Product/Arguments.md`**, **`Product/Useful Links.md`**, **`ICP/ICP.md`** (especially the question bank), one **ICP card**, and **`Best Practices/Outreach Rules.md`**.
-
-**First run:** `gtm-lead-research` for card 1 (ask for 3 companies) → `champion-mapping` → `gtm-pitch` on one person → open Gmail Drafts → send.
 
 ---
 
