@@ -1,0 +1,1 @@
+Ranked lead lists written by `gtm-lead-research` (`Target companies — <date>.md`). There is no ticking: `champion-mapping` takes every company on these lists that has no map yet. Delete a line to skip a company. Fully mapped lists move to `DONE/`. HubSpot batch files (payloads, receipts) and the daily follow-up run notes (`Follow-up runs/`) are saved here too.

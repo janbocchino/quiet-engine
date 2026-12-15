@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quiet Engine</title>
+<style>
+  :root{
+    --ink:#1d1d1f; --muted:#6e6c66; --line:#dcd8cf; --bg:#faf8f4;
+    --sched:#4a7fdc; --sched-bg:#e3edff;
+    --draft:#2f9e5b; --draft-bg:#ddf3e5;
+    --you:#c9961c; --you-bg:#fff2c7;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);font-family:"Inter",system-ui,sans-serif;color:var(--ink);width:1600px;padding:48px 56px 52px;position:relative}
+  header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:40px}
+  h1{font-size:34px;font-weight:700;letter-spacing:-.02em}
+  h1 span{font-weight:400;color:var(--muted)}
+  .legend{display:flex;gap:20px;font-size:14px;color:var(--muted)}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:1px}
+
+  .chain{display:flex;align-items:stretch;gap:0}
+  .node{flex:1;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:20px 20px 18px;position:relative}
+  .node .n{font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+  .node h3{font-size:21px;font-weight:700;margin:6px 0 8px;letter-spacing:-.01em}
+  .node p{font-size:14.5px;line-height:1.4;color:#45433e}
+  .node code{display:inline-block;margin-top:12px;font-family:"DejaVu Sans Mono",monospace;font-size:12.5px;background:#f1eee7;padding:3px 7px;border-radius:6px;color:#3b3a36}
+  .pill{position:absolute;top:18px;right:16px;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px}
+  .p-sched{background:var(--sched-bg);color:var(--sched)}
+  .p-draft{background:var(--draft-bg);color:var(--draft)}
+  .arrow{width:46px;display:flex;align-items:center;justify-content:center;color:#a9a59b}
+  .arrow svg{width:28px;height:28px}
+  #seq{border:2px solid var(--ink)}
+  .goal{flex:.8;background:var(--ink);color:#fff;border-color:var(--ink)}
+  .goal .n{color:#bdbab2} .goal p{color:#e6e3dc}
+
+  .zoom{margin-top:70px;background:#fff;border:2px solid var(--ink);border-radius:20px;padding:26px 34px 30px;position:relative}
+  .zoom h2{font-size:18px;font-weight:700}
+  .zoom h2 span{font-weight:400;color:var(--muted);margin-left:8px;font-size:15px}
+  .track{position:relative;margin:30px 30px 0;height:210px}
+  .rail{position:absolute;left:0;right:0;top:104px;height:3px;background:var(--line);border-radius:2px}
+  .day{position:absolute;top:0;height:210px;width:150px;margin-left:-75px;text-align:center}
+  .day .dot{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--ink);margin:97px auto 0}
+  .day .lbl{position:absolute;top:126px;left:0;right:0;font-size:13px;font-weight:500;color:var(--muted);line-height:1.35}
+  .day .lbl b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+  .tags{position:absolute;bottom:124px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+  .t{font-size:13px;font-weight:600;padding:5px 10px;border-radius:8px;white-space:nowrap}
+  .t-mail{background:var(--draft-bg);color:#1f6e3e;border:1.5px solid var(--draft)}
+  .t-you{background:var(--you-bg);color:#7a5a0c;border:1.5px solid var(--you)}
+  .t-call{background:#f1eee7;color:#45433e;border:1.5px solid var(--line)}
+  .t-end{background:var(--ink);color:#fff;border:1.5px solid var(--ink)}
+  .foot{display:flex;gap:34px;margin-top:10px;font-size:14px;color:var(--muted);border-top:1.5px dashed var(--line);padding-top:16px}
+  .foot b{color:var(--ink);font-weight:600}
+  svg#zoomlines{position:absolute;left:0;top:0;pointer-events:none}
+</style>
+</head>
+<body>
+<svg id="zoomlines"></svg>
+<header>
+  <h1>Quiet Engine <span>· from a lead list to a meeting</span></h1>
+  <div class="legend">
+    <span><i style="background:var(--sched)"></i>runs on a schedule</span>
+    <span><i style="background:var(--draft)"></i>drafted in Gmail</span>
+    <span><i style="background:var(--you)"></i>you</span>
+  </div>
+</header>
+
+<div class="chain">
+  <div class="node">
+    <div class="n">1 · Find</div>
+    <h3>Lead lists</h3>
+    <p>Companies in your active ICP cards: a weekly signal watch, plus research on demand, including the clients of whoever already sells the job. Never one already in HubSpot.</p>
+    <code>gtm-lead-research</code>
+    <span class="pill p-sched">weekly</span>
+  </div>
+  <div class="arrow"><svg viewBox="0 0 24 24"><path d="M4 12h14m-5-6 6 6-6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="node">
+    <div class="n">2 · Map</div>
+    <h3>Champions</h3>
+    <p>Every company on the lists gets a stakeholder map and 2–3 people to write to.</p>
+    <code>champion-mapping</code>
+  </div>
+  <div class="arrow"><svg viewBox="0 0 24 24"><path d="M4 12h14m-5-6 6 6-6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="node">
+    <div class="n">3 · Pitch</div>
+    <h3>One email each</h3>
+    <p>Research, one argument, one question, the work email. Saved as a Gmail draft.</p>
+    <code>gtm-pitch</code>
+    <span class="pill p-draft">draft</span>
+  </div>
+  <div class="arrow"><svg viewBox="0 0 24 24"><path d="M4 12h14m-5-6 6 6-6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="node" id="seq">
+    <div class="n">4 · Sequence</div>
+    <h3>23 business days</h3>
+    <p>Every follow-up drafted in its thread; calls and LinkedIn in the daily report.</p>
+    <code>gtm-followup</code>
+    <span class="pill p-sched">daily</span>
+  </div>
+  <div class="arrow"><svg viewBox="0 0 24 24"><path d="M4 12h14m-5-6 6 6-6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="node goal">
+    <div class="n">5 · Reply</div>
+    <h3>Meeting</h3>
+    <p>Debrief from Granola, recap drafted, champion built.</p>
+  </div>
+</div>
+
+<div class="zoom" id="zoom">
+  <h2>Inside the sequence<span>business days from the first email · a reply on any channel stops it</span></h2>
+  <div class="track">
+    <div class="rail"></div>
+    <div class="day" style="left:0%"><div class="tags"><span class="t t-you">You click Send</span><span class="t t-call">LinkedIn request</span></div><div class="dot"></div><div class="lbl"><b>Day 0</b>first email</div></div>
+    <div class="day" style="left:14.3%"><div class="tags"><span class="t t-call">Call 1</span><span class="t t-call">LinkedIn DM</span></div><div class="dot"></div><div class="lbl"><b>Day 2</b>the email's question,<br>out loud</div></div>
+    <div class="day" style="left:28.6%"><div class="tags"><span class="t t-mail">Follow-up 1</span></div><div class="dot"></div><div class="lbl"><b>Day 5</b>same argument,<br>new information</div></div>
+    <div class="day" style="left:42.9%"><div class="tags"><span class="t t-call">Call 2</span></div><div class="dot"></div><div class="lbl"><b>Day 8</b>last call</div></div>
+    <div class="day" style="left:57.1%"><div class="tags"><span class="t t-mail">Follow-up 2</span><span class="t t-call">LinkedIn DM</span></div><div class="dot"></div><div class="lbl"><b>Day 12</b>new argument ·<br>who owns this?</div></div>
+    <div class="day" style="left:71.4%"><div class="tags"><span class="t t-mail">Break-up</span></div><div class="dot"></div><div class="lbl"><b>Day 19</b>last note, door open</div></div>
+    <div class="day" style="left:85.7%"><div class="tags"><span class="t t-you">Close out</span></div><div class="dot"></div><div class="lbl"><b>Day 23</b>no reply</div></div>
+    <div class="day" style="left:100%"><div class="tags"><span class="t t-end">Recycle</span></div><div class="dot" style="border-style:dashed"></div><div class="lbl"><b>+30 days</b>new pitch,<br>new moment</div></div>
+  </div>
+  <div class="foot">
+    <span><b>Green</b> · the daily run puts the draft in the thread; you click Send</span>
+    <span><b>Grey</b> · in the morning report: who, number, what to say</span>
+    <span><b>Nothing is sent automatically</b></span>
+  </div>
+</div>
+
+<script>
+  const s=document.getElementById('seq').getBoundingClientRect(), z=document.getElementById('zoom').getBoundingClientRect();
+  const svg=document.getElementById('zoomlines');
+  svg.setAttribute('width',document.body.scrollWidth); svg.setAttribute('height',document.body.scrollHeight);
+  const y1=s.bottom+window.scrollY, y2=z.top+window.scrollY;
+  svg.innerHTML=`<polygon points="${s.left},${y1} ${s.right},${y1} ${z.right-1},${y2} ${z.left+1},${y2}" fill="#1d1d1f" fill-opacity="0.035"/>
+  <line x1="${s.left+1}" y1="${y1}" x2="${z.left+1}" y2="${y2}" stroke="#1d1d1f" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <line x1="${s.right-1}" y1="${y1}" x2="${z.right-1}" y2="${y2}" stroke="#1d1d1f" stroke-width="1.5" stroke-dasharray="5 5"/>`;
+</script>
+</body>
+</html>

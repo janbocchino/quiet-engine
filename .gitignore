@@ -1,0 +1,10 @@
+# Build output
+dist/
+
+# macOS
+.DS_Store
+
+# Obsidian: keep the vault, not your local workspace state
+vault/.obsidian/workspace*.json
+vault/.obsidian/cache
+vault/.trash/
