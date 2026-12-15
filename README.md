@@ -6,7 +6,7 @@ Skills do the research and the writing, scheduled tasks run them, an Obsidian va
 
 It was built over a few months of real B2B outbound to senior buyers (hundreds of pitches, champion maps, follow-up sequences) and then stripped of everything company-specific. What's left is an empty shell: **you fill in the vault with your product and your ICP, and the engine works for you.**
 
-![Quiet Engine: Claude and the Obsidian vault power lead research, email drafts, follow-ups and meetings. The first draft starts the sequence on Day 0. Meeting insights return to the vault for future outreach.](assets/quiet-engine.png)
+![Quiet Engine: Claude and the Obsidian vault power lead research, email drafts, follow-ups and meetings. The first draft starts the sequence on Day 0. Meeting insights return to the vault for future outreach.](assets/quiet-engine-overview-898323a0.png)
 
 ---
 

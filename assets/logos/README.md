@@ -28,5 +28,10 @@ LinkedIn's brand reference: https://brand.linkedin.com/downloads
 
 Open `../quiet-engine.html` in a browser. The canonical desktop composition is
 1280 CSS pixels wide; export a full-page screenshot at a device scale of 2 to
-`../quiet-engine.png`. The HTML also adapts to narrow screens. No network requests,
-external fonts, or runtime libraries are needed.
+`../quiet-engine-overview-<hash>.png`, where `<hash>` is the first eight characters
+of the PNG's SHA-256 hash. Update the image path in the repository README and
+remove the previous PNG when the artwork changes. Each image version gets its
+own URL so browsers and GitHub caches cannot reuse an older diagram.
+
+The HTML also adapts to narrow screens. No network requests, external fonts, or
+runtime libraries are needed.
